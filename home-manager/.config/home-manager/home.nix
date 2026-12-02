@@ -3,7 +3,7 @@
   pkgs,
   azureCli,
   opencodePkg,
-  treeSitter,
+  treeSitterCli,
   lib,
   ...
 }: let
@@ -23,7 +23,6 @@
       ;
   });
 
-  treeSitterCli = treeSitter.packages.${pkgs.stdenv.hostPlatform.system}.cli;
 in {
   home.stateVersion = "24.11";
 

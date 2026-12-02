@@ -4,7 +4,7 @@
   adoboards,
   azureCli,
   opencodePkg,
-  treeSitter,
+  treeSitterCli,
   lib,
   ...
 }: let
@@ -31,7 +31,6 @@
       aspnetcore_8_0
     ];
 
-  treeSitterCli = treeSitter.packages.${pkgs.stdenv.hostPlatform.system}.cli;
   databricksCli = pkgs.databricks-cli.overrideAttrs (_: {
     doCheck = false;
   });
