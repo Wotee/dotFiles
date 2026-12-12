@@ -39,6 +39,7 @@
         home.homeDirectory = homeDirectory;
       }
       ./zsh.nix
+      ./ranvier-fsharp.nix
     ];
     system = "x86_64-linux";
     pkgs = import nixpkgs {
