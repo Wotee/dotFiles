@@ -4,6 +4,28 @@
   ...
 }: {
   programs = {
+    atuin = {
+      enable = true;
+      enableBashIntegration = false;
+      enableZshIntegration = true;
+      flags = ["--disable-up-arrow"];
+    };
+    carapace = {
+      enable = true;
+      enableBashIntegration = false;
+      enableZshIntegration = true;
+      environment.CARAPACE_BRIDGES = "zsh,fish,bash,inshellisense";
+    };
+    starship = {
+      enable = true;
+      enableBashIntegration = false;
+      enableZshIntegration = true;
+    };
+    zoxide = {
+      enable = true;
+      enableBashIntegration = false;
+      enableZshIntegration = true;
+    };
     zsh = {
       enable = true;
       enableCompletion = true;
@@ -29,24 +51,7 @@
         export PATH=$HOME/.fnm:$PATH
         eval \"$(fnm env --use-on-cd)\"
 
-        if [[ $- == *i* ]]; then
-          # atuin
-          eval \"$(atuin init zsh --disable-up-arrow)\"
-
-          # carapace
-          export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense' # optional
-          zstyle ':completion:*' format $'\\e[2;37mCompleting %d\\e[m'
-          source <(carapace _carapace)
-
-          # direnv
-          eval \"$(direnv hook zsh)\"
-
-          # zoxide
-          eval \"$(zoxide init zsh)\"
-
-          # starship
-          eval \"$(starship init zsh)\"
-        fi
+        zstyle ':completion:*' format $'\\e[2;37mCompleting %d\\e[m'
 ";
     };
   };

@@ -54,20 +54,16 @@ in {
     pkgs.zip
     pkgs.bruno-cli
     pkgs.bitwarden-cli
-    pkgs.atuin # Better history
     pkgs.sqlcmd # Enable dadbod
     pkgs.cargo
     pkgs.gh
-    pkgs.carapace # Multishell completion library
     pkgs.jujutsu
     pkgs.asciinema
     pkgs.ripgrep
-    pkgs.zoxide
     pkgs.obsidian
     pkgs.netcoredbg
     adoboards.packages.${pkgs.stdenv.hostPlatform.system}.default
     opencodePkg
-    pkgs.starship
     pkgs.difftastic
     pkgs.nodejs_22
     pkgs.snyk

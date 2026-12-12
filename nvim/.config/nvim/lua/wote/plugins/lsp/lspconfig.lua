@@ -1,4 +1,7 @@
-vim.g.lsp_servers = {
+local servers = {
+	html = {},
+	cssls = {},
+	emmet_ls = {},
 	lua_ls = {
 		settings = {
 			Lua = {
@@ -23,6 +26,8 @@ return {
 	},
 	config = function(_)
 		local mason_lspconfig = require("mason-lspconfig")
+		local capabilities = require("blink.cmp").get_lsp_capabilities(nil, true)
+		vim.lsp.config("*", { capabilities = capabilities })
 
 		vim.lsp.config("contextive", {
 			-- The Home Manager wrapper supplies ICU for Mason's .NET executable.
@@ -102,19 +107,14 @@ return {
 
 		-- Configure and get names of lsp servers
 		local lsp_server_names = {}
-		for lsp_server_name, _ in pairs(vim.g.lsp_servers) do
-			-- Add custom config settings
-			local lsp_server_settings = vim.g.lsp_servers[lsp_server_name] or {}
-			vim.lsp.config(lsp_server_name, lsp_server_settings)
+		for lsp_server_name, settings in pairs(servers) do
+			vim.lsp.config(lsp_server_name, settings)
 			table.insert(lsp_server_names, lsp_server_name)
 		end
+		table.sort(lsp_server_names)
 
 		mason_lspconfig.setup({
 			ensure_installed = lsp_server_names,
-			automatic_installation = true,
 		})
-
-		local capabilities = require("blink.cmp").get_lsp_capabilities(nil, true)
-		vim.lsp.config("*", { capabilities = capabilities })
 	end,
 }

@@ -45,19 +45,15 @@ in {
     pkgs.unzip # Unzip for Mason LSPs and stuff
     pkgs.gcc # C compiler for nvim treesitter
     pkgs.bitwarden-cli
-    pkgs.atuin # Better history
     pkgs.cargo # For alejandra (nix formatter)
     pkgs.gh
-    pkgs.carapace # Multishell completion library
     pkgs.ripgrep
-    pkgs.zoxide
     pkgs.zathura # Nix viewengine
     latex
     pkgs.podman
     pkgs.obsidian
     azureCli
     opencodePkg
-    pkgs.starship
     pkgs.difftastic
     treeSitterCli
   ];
