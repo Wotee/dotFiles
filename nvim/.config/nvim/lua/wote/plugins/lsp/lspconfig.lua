@@ -26,7 +26,10 @@ return {
 
 		vim.lsp.enable("contextive")
 		vim.lsp.config("ionide", {
-			cmd = { "fsautocomplete" },
+			cmd = { vim.fn.expand("~/.nix-profile/bin/ranvierautocomplete") },
+			init_options = {
+				AutomaticWorkspaceInit = true,
+			},
 			on_attach = function(client, _)
 				client.server_capabilities.semanticTokensProvider = nil
 			end,

@@ -24,6 +24,11 @@
   ],
   "mcp": {
     "servers": {
+      "rfs": {
+        "type": "local",
+        "command": ["{env:HOME}/.nix-profile/bin/rfs", "mcp", "--no-always-load"],
+        "protocol": "legacy"
+      },
       "azure": {
         "type": "local",
         "command": ["npx", "-y", "@azure/mcp@latest", "server", "start"],
