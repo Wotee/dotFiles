@@ -24,6 +24,10 @@ return {
 	config = function(_)
 		local mason_lspconfig = require("mason-lspconfig")
 
+		vim.lsp.config("contextive", {
+			-- The Home Manager wrapper supplies ICU for Mason's .NET executable.
+			cmd = { vim.fn.expand("~/.nix-profile/bin/contextive-language-server") },
+		})
 		vim.lsp.enable("contextive")
 		vim.lsp.config("ionide", {
 			cmd = { vim.fn.expand("~/.nix-profile/bin/ranvierautocomplete") },
@@ -38,7 +42,7 @@ return {
 		vim.lsp.config("ado-pr-lsp", {
 			cmd = {
 				"dotnet",
-				vim.fn.expand("~/git/ado-pr-lsp/bin/Debug/net10.0/ado-pr-lsp.dll"),
+				vim.fn.expand("~/git/ado-pr-lsp/bin/Release/net10.0/ado-pr-lsp.dll"),
 			},
 			root_markers = { ".git" },
 			single_file_support = false,

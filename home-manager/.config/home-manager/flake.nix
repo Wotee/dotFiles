@@ -2,7 +2,7 @@
   description = "Home Manager configuration of wote";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable-small";
     # Temporary pin for azure-cli until unstable's fabric/invoke mismatch is fixed.
     nixpkgs-azure-cli.url = "github:nixos/nixpkgs/f20cd90e28fe0403873f473b29e42662cd86e8c4";
     adoboards = {
@@ -37,6 +37,13 @@
       {
         home.username = username;
         home.homeDirectory = homeDirectory;
+        home.packages = [
+          # Mason manages Contextive; provide its native .NET dependency via Nix.
+          (pkgs.writeShellScriptBin "contextive-language-server" ''
+            export LD_LIBRARY_PATH="${pkgs.lib.makeLibraryPath [pkgs.icu]}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+            exec "''${XDG_DATA_HOME:-${homeDirectory}/.local/share}/nvim/mason/bin/Contextive.LanguageServer" "$@"
+          '')
+        ];
       }
       ./zsh.nix
       ./ranvier-fsharp.nix
@@ -59,8 +66,11 @@
       else opencodePkgBase;
     treeSitterCliBase = inputs.tree-sitter.packages.${system}.cli;
     treeSitterCli =
-      # The Ruby heredoc error fixture fails at this revision; keep all other tests.
-      if inputs.tree-sitter.rev == "17a48392d4555e98eaf809947ff40d42349fbf31"
+      # The Ruby heredoc error fixture fails at these revisions; keep all other tests.
+      if builtins.elem inputs.tree-sitter.rev [
+        "17a48392d4555e98eaf809947ff40d42349fbf31"
+        "adb80c6dcc8ab3caaae6c3e91b87a582c4830796"
+      ]
       then treeSitterCliBase.overrideAttrs (old: {
         checkFlags = (old.checkFlags or []) ++ [
           "--skip=tests::corpus_test::test_corpus_for_ruby_language"

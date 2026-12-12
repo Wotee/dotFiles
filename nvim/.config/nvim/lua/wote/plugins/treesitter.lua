@@ -1,10 +1,7 @@
--- return {}
 return {
 	"nvim-treesitter/nvim-treesitter",
 	lazy = false,
 	build = ":TSUpdate",
-	event = { "BufReadPre", "BufNewFile" },
-	cmd = { "TSUpdateSync", "TSUpdate", "TSInstall" },
 	init = function()
 		vim.api.nvim_create_autocmd("FileType", {
 			callback = function()
@@ -40,10 +37,10 @@ return {
 			"c_sharp",
 			"latex",
 		},
-		highlight = {
-			enable = true,
-		},
-		-- enable indentation
-		indent = { enable = true },
 	},
+	config = function(_, opts)
+		local treesitter = require("nvim-treesitter")
+		treesitter.setup({})
+		treesitter.install(opts.ensure_installed)
+	end,
 }
