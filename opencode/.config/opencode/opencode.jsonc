@@ -8,6 +8,10 @@
   },
   "update": "disable",
   "share": "disabled",
+  "instructions": [
+    "~/.config/opencode/skills/asd-ste100/SKILL.md",
+    "~/.config/opencode/asd-ste100-defaults.md"
+  ],
   "permissions": [
     { "action": "confluence_*", "resource": "*", "effect": "deny" },
     { "action": "confluence_confluence_search_pages", "resource": "*", "effect": "allow" },
