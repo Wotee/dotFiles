@@ -70,6 +70,7 @@
       if builtins.elem inputs.tree-sitter.rev [
         "17a48392d4555e98eaf809947ff40d42349fbf31"
         "adb80c6dcc8ab3caaae6c3e91b87a582c4830796"
+        "c027b123d086f67fcdc2f4cbfb311bf113710eb8"
       ]
       then treeSitterCliBase.overrideAttrs (old: {
         checkFlags = (old.checkFlags or []) ++ [
